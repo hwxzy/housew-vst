@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.22)
+project(HouseGen VERSION 1.0.0)
+set(CMAKE_CXX_STANDARD 17)
+include(FetchContent)
+FetchContent_Declare(juce GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.4 GIT_SHALLOW TRUE)
+FetchContent_MakeAvailable(juce)
+juce_add_plugin(HouseGen COMPANY_NAME "HomeStudio" PLUGIN_MANUFACTURER_CODE Hmst PLUGIN_CODE Hgen
+    FORMATS VST3 IS_SYNTH TRUE NEEDS_MIDI_INPUT TRUE PRODUCT_NAME "House Generator")
+target_sources(HouseGen PRIVATE Plugin.cpp)
+target_compile_definitions(HouseGen PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
+target_link_libraries(HouseGen PRIVATE juce::juce_audio_utils juce::juce_recommended_config_flags)
